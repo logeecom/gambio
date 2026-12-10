@@ -158,6 +158,14 @@ class PaymentMethodUpdate
             [
                 'key' => 'SURCHARGE_LIMIT',
                 'value' => 0,
+            ],
+            [
+                'key' => 'MIN_ORDER_VALUE',
+                'value' => 0,
+            ],
+            [
+                'key' => 'MIN_ORDER_INCL_SHIPPING',
+                'value' => 'true',
             ]
         ];
 

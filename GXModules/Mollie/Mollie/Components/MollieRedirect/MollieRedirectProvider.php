@@ -31,6 +31,25 @@ class MollieRedirectProvider
     const SESSION_RETURNED_ORDER = 'mollie_returned_order';
 
     /**
+     * Mollie statuses of a payment (or an Orders API order) that the customer left without completing it
+     *
+     * @var string[]
+     */
+    private static $unfinishedStatuses = ['open', 'created'];
+    /**
+     * Payment methods for which "open" is a normal state after a successful return
+     *
+     * @var string[]
+     */
+    private static $openAfterReturnMethods = [
+        'mollie_banktransfer',
+        'mollie_klarna',
+        'mollie_klarnapaylater',
+        'mollie_klarnapaynow',
+        'mollie_klarnasliceit',
+    ];
+
+    /**
      * @var \OrderReadServiceInterface
      */
     private $orderReadService;
@@ -38,6 +57,10 @@ class MollieRedirectProvider
      * @var OrderStatusMapper
      */
     private $statusMapper;
+    /**
+     * @var bool
+     */
+    private $isStatusSynchronized = false;
 
     /**
      * PaymentLinkProvider constructor.
@@ -70,6 +93,10 @@ class MollieRedirectProvider
         }
 
         if ($order !== null && (int)$order->getStatusId() === (int)$statusMapping['mollie_canceled']) {
+            return $this->_getCanceledPaymentUrl($order);
+        }
+
+        if ($order !== null && $this->_isPaymentUnfinished($order, $statusMapping)) {
             return $this->_getCanceledPaymentUrl($order);
         }
 
@@ -172,6 +199,8 @@ class MollieRedirectProvider
             if (!$isSynchronized) {
                 $this->_logSynchronizationFailure($order->getOrderId(), 'the order is being processed by the webhook');
             }
+
+            $this->isStatusSynchronized = $isSynchronized;
         } catch (\Exception $exception) {
             $this->_logSynchronizationFailure($order->getOrderId(), $exception->getMessage());
         } catch (\Throwable $exception) {
@@ -179,6 +208,32 @@ class MollieRedirectProvider
         }
 
         return true;
+    }
+
+    /**
+     * Checks whether the customer returned without completing the payment (e.g. closed the payment window), so the
+     * Mollie status is still open. The order stays as it is, it is canceled by the webhook when the payment expires.
+     * Only decided on a fresh Mollie status, if the synchronization failed the previous behaviour is kept.
+     *
+     * @param \OrderInterface $order
+     * @param array           $statusMapping
+     *
+     * @return bool
+     */
+    private function _isPaymentUnfinished(\OrderInterface $order, array $statusMapping)
+    {
+        if (!$this->isStatusSynchronized
+            || (int)$order->getStatusId() !== (int)$statusMapping['mollie_created']
+            || in_array($order->getPaymentType()->getModule(), static::$openAfterReturnMethods, true)) {
+            return false;
+        }
+
+        /** @var OrderReferenceService $orderReferenceService */
+        $orderReferenceService = ServiceRegister::getService(OrderReferenceService::CLASS_NAME);
+        $orderReference = $orderReferenceService->getByShopReference((string)$order->getOrderId());
+        $payload = $orderReference !== null ? (array)$orderReference->getPayload() : [];
+
+        return isset($payload['status']) && in_array($payload['status'], static::$unfinishedStatuses, true);
     }
 
     /**

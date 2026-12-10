@@ -136,6 +136,16 @@ class mollie
      */
     public function pre_confirmation_check()
     {
+        global $order;
+
+        // the cart can change after the method was chosen on checkout_payment
+        if (!$this->_isMinOrderValueReached($order)) {
+            $message = (string)$this->_getConstantValue($this->_formatKey('MIN_ORDER_VALUE_ERROR'));
+            $_SESSION[$this->code . '_error'] = str_replace('{min_value}', $this->_formatMinOrderValue($order), $message);
+
+            xtc_redirect(xtc_href_link('checkout_payment.php', 'payment_error=' . $this->code, 'SSL'));
+        }
+
         return false;
     }
 
@@ -385,6 +395,12 @@ class mollie
             'SURCHARGE_LIMIT' => [
                 'value' => 0,
             ],
+            'MIN_ORDER_VALUE' => [
+                'value' => 0,
+            ],
+            'MIN_ORDER_INCL_SHIPPING' => [
+                'value' => 'true',
+            ],
         ];
 
         foreach (xtc_get_languages() as $language) {
@@ -519,7 +535,69 @@ class mollie
             }
         }
 
+        if (!$this->_isMinOrderValueReached($order)) {
+            return false;
+        }
+
         return $this->_isMethodEnabled($order);
+    }
+
+    /**
+     * Checks the configured minimum order value. Shipping costs count only if MIN_ORDER_INCL_SHIPPING is enabled.
+     *
+     * @param object|null $order
+     *
+     * @return bool
+     */
+    protected function _isMinOrderValueReached($order)
+    {
+        $minOrderValue = $this->_getMinOrderValue();
+        if ($minOrderValue <= 0 || !$order || empty($order->info)) {
+            return true;
+        }
+
+        $orderValue = $this->_isShippingInMinOrderValue() ?
+            (float)$order->info['total'] : (float)$order->info['subtotal'];
+
+        return $orderValue >= $minOrderValue;
+    }
+
+    /**
+     * Returns the minimum order value converted from the default store currency to the order currency
+     *
+     * @return float
+     */
+    protected function _getMinOrderValue()
+    {
+        global $xtPrice;
+
+        $minOrderValue = (float)$this->_getConstantValue($this->_formatKey('MIN_ORDER_VALUE'));
+        if ($minOrderValue > 0 && is_object($xtPrice)) {
+            $minOrderValue = (float)$xtPrice->xtcFormat($minOrderValue, false, 0, true);
+        }
+
+        return $minOrderValue;
+    }
+
+    /**
+     * @return bool
+     */
+    protected function _isShippingInMinOrderValue()
+    {
+        // enabled by default, also for methods installed before the setting existed
+        return $this->_getConstantValue($this->_formatKey('MIN_ORDER_INCL_SHIPPING')) !== 'false';
+    }
+
+    /**
+     * @param object|null $order
+     *
+     * @return string
+     */
+    protected function _formatMinOrderValue($order)
+    {
+        $currency = ($order && !empty($order->info['currency'])) ? ' ' . $order->info['currency'] : '';
+
+        return number_format($this->_getMinOrderValue(), 2) . $currency;
     }
 
     /**
@@ -536,13 +614,14 @@ class mollie
         if (!isset(static::$enabledOnMollie)) {
             $billingCountry = null;
             $amount         = null;
-            if ($order->info) {
+            // in the admin module list the payment class is created without an order
+            if ($order && !empty($order->info)) {
                 $amount = new Amount();
                 $amount->setAmountValue($order->info['total']);
                 $amount->setCurrency($order->info['currency']);
             }
 
-            if (is_array($order->billing['country'])) {
+            if ($order && isset($order->billing['country']) && is_array($order->billing['country'])) {
                 $billingCountry = $order->billing['country']['iso_code_2'];
             }
 

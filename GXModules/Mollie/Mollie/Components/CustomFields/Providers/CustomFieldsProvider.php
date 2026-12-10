@@ -246,6 +246,33 @@ class CustomFieldsProvider
     }
 
     /**
+     * Renders minimum order value fields (used for edit value).
+     * Rendered separately from renderAllCustomFields(), because some providers override it without calling the parent.
+     *
+     * @return string
+     * @throws \Exception
+     */
+    public function renderMinOrderValueEdit()
+    {
+        $minOrderValue = $this->_formatKey('MIN_ORDER_VALUE');
+
+        return mollie_input_number($this->getConstantValue($minOrderValue), $minOrderValue) .
+            mollie_switcher($this->_formatKey('MIN_ORDER_INCL_SHIPPING'));
+    }
+
+    /**
+     * Renders minimum order value fields in method overview page (read only)
+     *
+     * @return string
+     * @throws \Exception
+     */
+    public function renderMinOrderValueOverview()
+    {
+        return mollie_render_template($this->overviewTemplatePath, $this->_formatOverviewData('MIN_ORDER_VALUE')) .
+            mollie_render_template($this->overviewTemplatePath, $this->_formatOverviewData('MIN_ORDER_INCL_SHIPPING'));
+    }
+
+    /**
      * @return bool
      */
     protected function isOrdersApi()

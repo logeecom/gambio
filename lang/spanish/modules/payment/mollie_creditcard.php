@@ -62,3 +62,8 @@ defined('MODULE_PAYMENT_MOLLIE_CREDITCARD_CHECKOUT_NAME_ES') ?: define('MODULE_P
 
 defined('MODULE_PAYMENT_MOLLIE_CREDITCARD_CHECKOUT_DESCRIPTION') ?: define('MODULE_PAYMENT_MOLLIE_CREDITCARD_CHECKOUT_DESCRIPTION', 'Paga de forma segura con tu tarjeta de crédito');
 defined('MODULE_PAYMENT_MOLLIE_CREDITCARD_CHECKOUT_DESCRIPTION_ES') ?: define('MODULE_PAYMENT_MOLLIE_CREDITCARD_CHECKOUT_DESCRIPTION_ES', 'Paga de forma segura con tu tarjeta de crédito');
+defined('MODULE_PAYMENT_MOLLIE_CREDITCARD_MIN_ORDER_VALUE_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_CREDITCARD_MIN_ORDER_VALUE_TITLE', 'Importe mínimo del pedido');
+defined('MODULE_PAYMENT_MOLLIE_CREDITCARD_MIN_ORDER_VALUE_DESC') ?: define('MODULE_PAYMENT_MOLLIE_CREDITCARD_MIN_ORDER_VALUE_DESC', 'El método de pago solo se ofrece para pedidos de al menos este importe (en la moneda predeterminada de la tienda). 0 significa sin mínimo.');
+defined('MODULE_PAYMENT_MOLLIE_CREDITCARD_MIN_ORDER_INCL_SHIPPING_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_CREDITCARD_MIN_ORDER_INCL_SHIPPING_TITLE', 'Incluir los gastos de envío en el importe mínimo');
+defined('MODULE_PAYMENT_MOLLIE_CREDITCARD_MIN_ORDER_INCL_SHIPPING_DESC') ?: define('MODULE_PAYMENT_MOLLIE_CREDITCARD_MIN_ORDER_INCL_SHIPPING_DESC', 'Si está activado, los gastos de envío se tienen en cuenta para el importe mínimo del pedido.');
+defined('MODULE_PAYMENT_MOLLIE_CREDITCARD_MIN_ORDER_VALUE_ERROR') ?: define('MODULE_PAYMENT_MOLLIE_CREDITCARD_MIN_ORDER_VALUE_ERROR', 'El método de pago seleccionado solo está disponible para pedidos a partir de {min_value}. Por favor, elija otro método de pago.');

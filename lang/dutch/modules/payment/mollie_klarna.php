@@ -30,3 +30,8 @@ defined('MODULE_PAYMENT_MOLLIE_KLARNA_TRANSACTION_DESCRIPTION_DESC') ?: define('
 
 defined('MODULE_PAYMENT_MOLLIE_KLARNA_CAPTURE_OPTION_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_KLARNA_CAPTURE_OPTION_TITLE', 'Betaling vastleggen');
 defined('MODULE_PAYMENT_MOLLIE_KLARNA_CAPTURE_OPTION_DESC') ?: define('MODULE_PAYMENT_MOLLIE_KLARNA_CAPTURE_OPTION_DESC', '<b>Kies een vastleggingsmethode.<br>');
+defined('MODULE_PAYMENT_MOLLIE_KLARNA_MIN_ORDER_VALUE_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_KLARNA_MIN_ORDER_VALUE_TITLE', 'Minimale bestelwaarde');
+defined('MODULE_PAYMENT_MOLLIE_KLARNA_MIN_ORDER_VALUE_DESC') ?: define('MODULE_PAYMENT_MOLLIE_KLARNA_MIN_ORDER_VALUE_DESC', 'De betaalmethode wordt alleen aangeboden voor bestellingen vanaf deze waarde (in de standaardvaluta van de winkel). 0 betekent geen minimum.');
+defined('MODULE_PAYMENT_MOLLIE_KLARNA_MIN_ORDER_INCL_SHIPPING_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_KLARNA_MIN_ORDER_INCL_SHIPPING_TITLE', 'Verzendkosten meetellen voor de minimale bestelwaarde');
+defined('MODULE_PAYMENT_MOLLIE_KLARNA_MIN_ORDER_INCL_SHIPPING_DESC') ?: define('MODULE_PAYMENT_MOLLIE_KLARNA_MIN_ORDER_INCL_SHIPPING_DESC', 'Indien ingeschakeld, tellen de verzendkosten mee voor de minimale bestelwaarde.');
+defined('MODULE_PAYMENT_MOLLIE_KLARNA_MIN_ORDER_VALUE_ERROR') ?: define('MODULE_PAYMENT_MOLLIE_KLARNA_MIN_ORDER_VALUE_ERROR', 'De gekozen betaalmethode is alleen beschikbaar voor bestellingen vanaf {min_value}. Kies een andere betaalmethode.');

@@ -44,3 +44,8 @@ defined('MODULE_PAYMENT_MOLLIE_BELFIUS_SURCHARGE_PERCENTAGE_DESC') ?: define('MO
 
 defined('MODULE_PAYMENT_MOLLIE_BELFIUS_SURCHARGE_LIMIT_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_BELFIUS_SURCHARGE_LIMIT_TITLE', 'Payment surcharge limit');
 defined('MODULE_PAYMENT_MOLLIE_BELFIUS_SURCHARGE_LIMIT_DESC') ?: define('MODULE_PAYMENT_MOLLIE_BELFIUS_SURCHARGE_LIMIT_DESC', 'Maximum amount of payment surcharge that should be charged to the customer (in default store currency).');
+defined('MODULE_PAYMENT_MOLLIE_BELFIUS_MIN_ORDER_VALUE_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_BELFIUS_MIN_ORDER_VALUE_TITLE', 'Importo minimo dell\'ordine');
+defined('MODULE_PAYMENT_MOLLIE_BELFIUS_MIN_ORDER_VALUE_DESC') ?: define('MODULE_PAYMENT_MOLLIE_BELFIUS_MIN_ORDER_VALUE_DESC', 'Il metodo di pagamento viene offerto solo per ordini di almeno questo importo (nella valuta predefinita del negozio). 0 significa nessun minimo.');
+defined('MODULE_PAYMENT_MOLLIE_BELFIUS_MIN_ORDER_INCL_SHIPPING_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_BELFIUS_MIN_ORDER_INCL_SHIPPING_TITLE', 'Includere le spese di spedizione nell\'importo minimo');
+defined('MODULE_PAYMENT_MOLLIE_BELFIUS_MIN_ORDER_INCL_SHIPPING_DESC') ?: define('MODULE_PAYMENT_MOLLIE_BELFIUS_MIN_ORDER_INCL_SHIPPING_DESC', 'Se attivato, le spese di spedizione vengono conteggiate nell\'importo minimo dell\'ordine.');
+defined('MODULE_PAYMENT_MOLLIE_BELFIUS_MIN_ORDER_VALUE_ERROR') ?: define('MODULE_PAYMENT_MOLLIE_BELFIUS_MIN_ORDER_VALUE_ERROR', 'Il metodo di pagamento selezionato è disponibile solo per ordini a partire da {min_value}. Si prega di scegliere un altro metodo di pagamento.');
