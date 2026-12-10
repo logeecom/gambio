@@ -47,3 +47,8 @@ defined('MODULE_PAYMENT_MOLLIE_IDEAL_SURCHARGE_LIMIT_DESC') ?: define('MODULE_PA
 
 defined('MODULE_PAYMENT_MOLLIE_IDEAL_CAPTURE_OPTION_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_IDEAL_CAPTURE_OPTION_TITLE', 'Payment capture');
 defined('MODULE_PAYMENT_MOLLIE_IDEAL_CAPTURE_OPTION_DESC') ?: define('MODULE_PAYMENT_MOLLIE_IDEAL_CAPTURE_OPTION_DESC', '<b>Select a capture type.<br>');
+defined('MODULE_PAYMENT_MOLLIE_IDEAL_MIN_ORDER_VALUE_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_IDEAL_MIN_ORDER_VALUE_TITLE', 'Minimum order value');
+defined('MODULE_PAYMENT_MOLLIE_IDEAL_MIN_ORDER_VALUE_DESC') ?: define('MODULE_PAYMENT_MOLLIE_IDEAL_MIN_ORDER_VALUE_DESC', 'The payment method is offered only for orders of at least this value (in default store currency). 0 means no minimum.');
+defined('MODULE_PAYMENT_MOLLIE_IDEAL_MIN_ORDER_INCL_SHIPPING_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_IDEAL_MIN_ORDER_INCL_SHIPPING_TITLE', 'Include shipping costs in minimum order value');
+defined('MODULE_PAYMENT_MOLLIE_IDEAL_MIN_ORDER_INCL_SHIPPING_DESC') ?: define('MODULE_PAYMENT_MOLLIE_IDEAL_MIN_ORDER_INCL_SHIPPING_DESC', 'If enabled, shipping costs count towards the minimum order value.');
+defined('MODULE_PAYMENT_MOLLIE_IDEAL_MIN_ORDER_VALUE_ERROR') ?: define('MODULE_PAYMENT_MOLLIE_IDEAL_MIN_ORDER_VALUE_ERROR', 'The selected payment method is only available for orders of {min_value} or more. Please choose another payment method.');

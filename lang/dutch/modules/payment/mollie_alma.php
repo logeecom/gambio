@@ -47,3 +47,8 @@ defined('MODULE_PAYMENT_MOLLIE_ALMA_SURCHARGE_PERCENTAGE_DESC') ?: define('MODUL
 
 defined('MODULE_PAYMENT_MOLLIE_ALMA_SURCHARGE_LIMIT_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_ALMA_SURCHARGE_LIMIT_TITLE', 'Betalingstoeslag limiet');
 defined('MODULE_PAYMENT_MOLLIE_ALMA_SURCHARGE_LIMIT_DESC') ?: define('MODULE_PAYMENT_MOLLIE_ALMA_SURCHARGE_LIMIT_DESC', 'Maximumbedrag van de betalingstoeslag die aan de klant moet worden doorberekend (in standaard winkelvaluta).');
+defined('MODULE_PAYMENT_MOLLIE_ALMA_MIN_ORDER_VALUE_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_ALMA_MIN_ORDER_VALUE_TITLE', 'Minimale bestelwaarde');
+defined('MODULE_PAYMENT_MOLLIE_ALMA_MIN_ORDER_VALUE_DESC') ?: define('MODULE_PAYMENT_MOLLIE_ALMA_MIN_ORDER_VALUE_DESC', 'De betaalmethode wordt alleen aangeboden voor bestellingen vanaf deze waarde (in de standaardvaluta van de winkel). 0 betekent geen minimum.');
+defined('MODULE_PAYMENT_MOLLIE_ALMA_MIN_ORDER_INCL_SHIPPING_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_ALMA_MIN_ORDER_INCL_SHIPPING_TITLE', 'Verzendkosten meetellen voor de minimale bestelwaarde');
+defined('MODULE_PAYMENT_MOLLIE_ALMA_MIN_ORDER_INCL_SHIPPING_DESC') ?: define('MODULE_PAYMENT_MOLLIE_ALMA_MIN_ORDER_INCL_SHIPPING_DESC', 'Indien ingeschakeld, tellen de verzendkosten mee voor de minimale bestelwaarde.');
+defined('MODULE_PAYMENT_MOLLIE_ALMA_MIN_ORDER_VALUE_ERROR') ?: define('MODULE_PAYMENT_MOLLIE_ALMA_MIN_ORDER_VALUE_ERROR', 'De gekozen betaalmethode is alleen beschikbaar voor bestellingen vanaf {min_value}. Kies een andere betaalmethode.');

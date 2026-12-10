@@ -29,3 +29,8 @@ defined('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_SORT_ORDER_DESC') ?: define('MODULE_
 
 defined('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_TRANSACTION_DESCRIPTION_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_TRANSACTION_DESCRIPTION_TITLE', 'Transaction description');
 defined('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_TRANSACTION_DESCRIPTION_DESC') ?: define('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_TRANSACTION_DESCRIPTION_DESC', 'The description to be used for payment transaction. These variables are available: {orderNumber}, {storeName}, {customerFirstname}, {customerLastname}, {customerCompany}, and {cartNumber}.');
+defined('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_MIN_ORDER_VALUE_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_MIN_ORDER_VALUE_TITLE', 'Minimum order value');
+defined('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_MIN_ORDER_VALUE_DESC') ?: define('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_MIN_ORDER_VALUE_DESC', 'The payment method is offered only for orders of at least this value (in default store currency). 0 means no minimum.');
+defined('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_MIN_ORDER_INCL_SHIPPING_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_MIN_ORDER_INCL_SHIPPING_TITLE', 'Include shipping costs in minimum order value');
+defined('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_MIN_ORDER_INCL_SHIPPING_DESC') ?: define('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_MIN_ORDER_INCL_SHIPPING_DESC', 'If enabled, shipping costs count towards the minimum order value.');
+defined('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_MIN_ORDER_VALUE_ERROR') ?: define('MODULE_PAYMENT_MOLLIE_KLARNAPAYNOW_MIN_ORDER_VALUE_ERROR', 'The selected payment method is only available for orders of {min_value} or more. Please choose another payment method.');

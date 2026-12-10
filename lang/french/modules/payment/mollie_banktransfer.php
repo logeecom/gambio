@@ -44,3 +44,8 @@ defined('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_SURCHARGE_PERCENTAGE_DESC') ?: defin
 
 defined('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_SURCHARGE_LIMIT_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_SURCHARGE_LIMIT_TITLE', 'Limite de majoration de paiement');
 defined('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_SURCHARGE_LIMIT_DESC') ?: define('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_SURCHARGE_LIMIT_DESC', 'Montant maximum de la majoration de paiement qui doit être facturée au client (dans la devise du magasin par défaut).');
+defined('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_MIN_ORDER_VALUE_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_MIN_ORDER_VALUE_TITLE', 'Montant minimum de commande');
+defined('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_MIN_ORDER_VALUE_DESC') ?: define('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_MIN_ORDER_VALUE_DESC', 'Le moyen de paiement n\'est proposé que pour les commandes d\'au moins ce montant (dans la devise par défaut de la boutique). 0 signifie aucun minimum.');
+defined('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_MIN_ORDER_INCL_SHIPPING_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_MIN_ORDER_INCL_SHIPPING_TITLE', 'Inclure les frais de livraison dans le montant minimum');
+defined('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_MIN_ORDER_INCL_SHIPPING_DESC') ?: define('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_MIN_ORDER_INCL_SHIPPING_DESC', 'Si activé, les frais de livraison sont pris en compte dans le montant minimum de commande.');
+defined('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_MIN_ORDER_VALUE_ERROR') ?: define('MODULE_PAYMENT_MOLLIE_BANKTRANSFER_MIN_ORDER_VALUE_ERROR', 'Le moyen de paiement sélectionné n\'est disponible que pour les commandes à partir de {min_value}. Veuillez choisir un autre moyen de paiement.');

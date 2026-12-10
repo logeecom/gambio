@@ -50,3 +50,8 @@ defined('MODULE_PAYMENT_MOLLIE_WERO_SURCHARGE_LIMIT_DESC') ?: define('MODULE_PAY
 
 defined('MODULE_PAYMENT_MOLLIE_WERO_CAPTURE_OPTION_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_WERO_CAPTURE_OPTION_TITLE', 'Zahlung erfassen');
 defined('MODULE_PAYMENT_MOLLIE_WERO_CAPTURE_OPTION_DESC') ?: define('MODULE_PAYMENT_MOLLIE_WERO_CAPTURE_OPTION_DESC', '<b>Wählen Sie einen Erfassungsmodus.<br>');
+defined('MODULE_PAYMENT_MOLLIE_WERO_MIN_ORDER_VALUE_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_WERO_MIN_ORDER_VALUE_TITLE', 'Mindestbestellwert');
+defined('MODULE_PAYMENT_MOLLIE_WERO_MIN_ORDER_VALUE_DESC') ?: define('MODULE_PAYMENT_MOLLIE_WERO_MIN_ORDER_VALUE_DESC', 'Die Zahlungsart wird nur für Bestellungen ab diesem Wert angeboten (in der Standardwährung des Shops). 0 bedeutet kein Mindestbestellwert.');
+defined('MODULE_PAYMENT_MOLLIE_WERO_MIN_ORDER_INCL_SHIPPING_TITLE') ?: define('MODULE_PAYMENT_MOLLIE_WERO_MIN_ORDER_INCL_SHIPPING_TITLE', 'Versandkosten im Mindestbestellwert berücksichtigen');
+defined('MODULE_PAYMENT_MOLLIE_WERO_MIN_ORDER_INCL_SHIPPING_DESC') ?: define('MODULE_PAYMENT_MOLLIE_WERO_MIN_ORDER_INCL_SHIPPING_DESC', 'Wenn aktiviert, werden die Versandkosten zum Mindestbestellwert gezählt.');
+defined('MODULE_PAYMENT_MOLLIE_WERO_MIN_ORDER_VALUE_ERROR') ?: define('MODULE_PAYMENT_MOLLIE_WERO_MIN_ORDER_VALUE_ERROR', 'Die gewählte Zahlungsart ist erst ab einem Bestellwert von {min_value} verfügbar. Bitte wählen Sie eine andere Zahlungsart.');
